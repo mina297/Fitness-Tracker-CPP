@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 590" role="img" aria-labelledby="t d">
+  <title id="t">Fitness Tracker session in a terminal</title>
+  <desc id="d">The user logs a 45 minute Morning Walk, then lists two saved activities: Running and Morning Walk.</desc>
+  <style>
+    text { font-family: Consolas, Menlo, "DejaVu Sans Mono", monospace; font-size: 16px; fill: #D9D4CC; white-space: pre; }
+    .in { fill: #F0A08C; font-weight: 700; }
+    .h { fill: #FFFFFF; font-weight: 700; }
+    .dim { fill: #948E86; }
+    .l { animation: show .25s ease-out both; }
+    @keyframes show { from { opacity: 0; } to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .l { animation: none; } }
+  </style>
+  <rect width="900" height="590" rx="10" fill="#1E1C1A"/>
+  <path d="M0 42V10A10 10 0 0 1 10 0H890A10 10 0 0 1 900 10V42Z" fill="#2C2926"/>
+  <text x="24" y="27" class="dim">fitness-tracker.exe</text>
+  <text x="24" y="82" xml:space="preserve" class="l h" style="animation-delay:0.20s">===== Fitness Tracker Menu =====</text>
+  <text x="24" y="107" xml:space="preserve" class="l" style="animation-delay:0.26s">1. Log Activity</text>
+  <text x="24" y="132" xml:space="preserve" class="l" style="animation-delay:0.32s">2. Set Fitness Goal</text>
+  <text x="24" y="157" xml:space="preserve" class="l" style="animation-delay:0.38s">3. View Activities</text>
+  <text x="24" y="182" xml:space="preserve" class="l" style="animation-delay:0.44s">4. View Fitness Goals</text>
+  <text x="24" y="207" xml:space="preserve" class="l" style="animation-delay:0.50s">0. Logout</text>
+  <text x="24" y="232" xml:space="preserve" class="l" style="animation-delay:1.01s">Select an option: <tspan class="in">1</tspan></text>
+  <text x="24" y="257" xml:space="preserve" class="l" style="animation-delay:1.52s">Enter Activity Type (e.g., Running, Walking): <tspan class="in">Morning Walk</tspan></text>
+  <text x="24" y="282" xml:space="preserve" class="l" style="animation-delay:2.03s">Enter Duration (minutes): <tspan class="in">45</tspan></text>
+  <text x="24" y="307" xml:space="preserve" class="l" style="animation-delay:2.54s">Enter Distance (km): <tspan class="in">3.5</tspan></text>
+  <text x="24" y="332" xml:space="preserve" class="l" style="animation-delay:3.05s">Enter Calories Burned: <tspan class="in">180</tspan></text>
+  <text x="24" y="357" xml:space="preserve" class="l" style="animation-delay:3.56s">Enter Intensity (1-10): <tspan class="in">4</tspan></text>
+  <text x="24" y="382" xml:space="preserve" class="l" style="animation-delay:3.62s">Activity logged successfully!</text>
+  <text x="24" y="407" xml:space="preserve" class="l dim" style="animation-delay:3.68s">[menu shown again]</text>
+  <text x="24" y="432" xml:space="preserve" class="l" style="animation-delay:4.19s">Select an option: <tspan class="in">3</tspan></text>
+  <text x="24" y="482" xml:space="preserve" class="l h" style="animation-delay:4.25s">--- Logged Activities ---</text>
+  <text x="24" y="507" xml:space="preserve" class="l" style="animation-delay:4.31s">1. Type: Running, Duration: 30 min, Distance: 5 km, Calories: 300, Intensity: 7</text>
+  <text x="24" y="557" xml:space="preserve" class="l" style="animation-delay:4.37s">2. Type: Morning Walk, Duration: 45 min, Distance: 3.5 km, Calories: 180, Intensity: 4</text>
+</svg>

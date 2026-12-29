@@ -1,82 +1,154 @@
-# Fitness Tracker
+<div align="center">
 
-A C++ console app for logging workouts and setting fitness goals, with user data saved to a text file.
+<img src="assets/banner.svg" alt="Fitness Tracker: log workouts and set goals from the terminal" width="100%">
 
-## Overview
+<br>
 
-Fitness Tracker is a small menu-driven program that runs in the terminal. Each user creates a profile, logs in by name, records activities and sets a fitness goal. The data is loaded when the program starts and saved each time the user returns to the main menu or exits.
+![C++11](https://img.shields.io/badge/C%2B%2B-11-A63D2B?style=for-the-badge&logo=cplusplus&logoColor=white)
+![Dependencies: none](https://img.shields.io/badge/dependencies-none-3F6B4A?style=for-the-badge)
+![Interface: console](https://img.shields.io/badge/interface-console-2C2926?style=for-the-badge)
 
-It was written as a project for a first-year Computer Programming & Problem Solving course.
+**[Demo](#demo)** · **[Features](#features)** · **[Quick start](#quick-start)** · **[How it works](#how-it-works)** · **[Limitations](#limitations)**
 
-<!-- SCREENSHOT: main menu and user menu running in PowerShell -->
+</div>
+
+Fitness Tracker is a menu-driven C++ console app. Create a profile, log your workouts, set a goal, and find everything still there the next time you open it. It is one source file with no libraries to install.
+
+It was built as a project for a first-year Computer Programming & Problem Solving course.
+
+## Demo
+
+Logging a walk, then viewing all saved activities:
+
+<div align="center">
+<img src="assets/demo.svg" alt="Terminal session: the user logs a 45 minute Morning Walk, then lists two activities, Running and Morning Walk" width="820">
+</div>
 
 ## Features
 
-- Create a profile with name, age, weight (kg) and height (cm). Names must be unique.
-- Log in by name (there is no password).
-- Log an activity: type, duration, distance, calories burned and intensity.
-- View all logged activities.
-- Set and view one goal per user: target weight, distance and duration.
-- Keep profiles, activities and goals between runs in a text file.
-- Ask again when a number is expected and something else is typed.
+| Feature | What it does |
+| --- | --- |
+| **Multiple profiles** | Each user has a unique name, plus age, weight and height. Log in by name. |
+| **Activity log** | Record the type, duration, distance, calories and intensity of each workout. |
+| **Fitness goal** | Set a target weight, distance and duration, and view them at any time. |
+| **Saved data** | Profiles, activities and goals are kept in a text file between runs. |
+| **Safe number input** | Typing letters where a number is expected asks again instead of breaking the menu. |
 
-## Tech stack
+## Quick start
 
-- C++11 or later
-- Standard library only: `iostream`, `fstream`, `sstream`, `string`, `cctype`
+You need a C++ compiler such as `g++`. In Windows PowerShell:
+
+```powershell
+git clone https://github.com/mina297/Fitness-Tracker-CPP.git
+cd Fitness-Tracker-CPP
+g++ -std=c++11 -Wall -Wextra "final project.cpp" -o fitness-tracker.exe
+.\fitness-tracker.exe
+```
+
+Then choose `1` to create a profile and `2` to log in. Choose `0` in the main menu to save and exit.
+
+Tested with MSYS2 g++ 16.2.0 on Windows 11.
 
 ## How it works
 
-1. `main()` loads saved users from `Fitness Tracker.txt` into a fixed array.
-2. The main menu offers sign up, log in or exit, and repeats until the user exits.
-3. After login, the user menu repeats until the user logs out.
-4. After each main menu choice, all users are written back to the file.
+```mermaid
+flowchart TD
+    A([Start]) --> B[Load saved users from file]
+    B --> C{Main menu}
+    C -->|1| D[Create profile]
+    C -->|2| E{User found?}
+    C -->|0| F[Save all users]
+    F --> G([Exit])
+    D -->|save| C
+    E -->|No| C
+    E -->|Yes| H{User menu}
+    H -->|1| I[Log activity]
+    H -->|2| J[Set goal]
+    H -->|3| K[View activities]
+    H -->|4| L[View goal]
+    I & J & K & L --> H
+    H -->|0: log out and save| C
+```
 
-The code is built around three types:
+The planning stage started with a [hand-drawn flowchart](Flowchart.pdf). It is an early sketch: it connects the user actions to "User not found", while in the program they belong to the user menu, as shown above.
 
-| Type | Purpose |
-| --- | --- |
-| `User` (class) | Profile data, the user's activities and goal, and the user menu |
-| `Activity` (struct) | One logged workout |
-| `FitnessGoal` (struct) | Target weight, distance and duration |
+### Code design
 
-`Fitness Tracker.txt` is created in the folder you run the program from. Each user is stored like this:
+```mermaid
+classDiagram
+    class User {
+        string name
+        int age
+        float weight
+        float height
+        logActivity()
+        setFitnessGoal()
+        viewActivities()
+        viewFitnessGoal()
+        menuLoop()
+    }
+    class Activity {
+        string type
+        float duration
+        float distance
+        float caloriesBurned
+        int intensity
+    }
+    class FitnessGoal {
+        float targetWeight
+        float targetDistance
+        int targetDuration
+    }
+    User "1" *-- "0..100" Activity
+    User "1" *-- "1" FitnessGoal
+```
+
+Two details worth a look in [the source](final%20project.cpp):
+
+- **One input function for every number.** `readNumber` is a template, so the same retry logic handles both `int` and `float` values.
+- **Activity names can contain spaces.** The four numbers on a saved line are found from the right, so everything before them is the name. That is how `Morning Walk 45 3.5 180 4` loads correctly.
+
+### Data format
+
+Data is saved to `Fitness Tracker.txt` in the folder you run the program from. The file is ignored by Git, so personal data stays out of the repository.
+
+<details>
+<summary><b>See an example file</b></summary>
+
+<br>
 
 ```text
 Sara
 20 60 165
 55 10 60
-1
+2
 Running 30 5 300 7
+Morning Walk 45 3.5 180 4
 ```
 
-The lines are: name; age, weight and height; goal weight, distance and duration; number of activities; then one line per activity (type, duration, distance, calories, intensity). A goal line of `0 0 0` means no goal is set.
+| Line | Meaning |
+| --- | --- |
+| `Sara` | Name |
+| `20 60 165` | Age, weight (kg), height (cm) |
+| `55 10 60` | Goal: weight (kg), distance (km), duration (min). `0 0 0` means no goal. |
+| `2` | Number of activities |
+| `Running 30 5 300 7` | Type, duration (min), distance (km), calories, intensity |
+
+</details>
 
 ## Project structure
 
 ```text
 final project.cpp    All source code
 Flowchart.pdf        Hand-drawn flowchart from the planning stage
+assets/              Images used in this README
 ```
-
-The flowchart is an early sketch. It connects the user actions to "User not found", but in the program they belong to the user menu.
-
-## Setup and run (Windows PowerShell)
-
-You need a C++ compiler. These commands use `g++` and were tested with MSYS2 g++ 16.2.0 on Windows 11. Run them from the project folder:
-
-```powershell
-g++ -std=c++11 -Wall -Wextra "final project.cpp" -o fitness-tracker.exe
-.\fitness-tracker.exe
-```
-
-On first use, choose `1` to create a profile, then `2` to log in. Choose `0` in the main menu to save and exit.
 
 ## Limitations
 
-- Number ranges are not checked. Negative numbers and an intensity above 10 are accepted.
+- Number ranges are not checked, so negative values and an intensity above 10 are accepted.
 - Changes made after login are saved at logout. Closing the window before that loses them.
-- The program holds up to 100 users and 100 activities per user.
+- There is a limit of 100 users and 100 activities per user.
 - Activities and profiles cannot be edited or deleted.
 - There are no passwords, and data is stored as plain text.
 - Activities have no date, and progress is not compared with the goal.

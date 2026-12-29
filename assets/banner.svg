@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" role="img" aria-labelledby="t d">
+  <title id="t">Fitness Tracker</title>
+  <desc id="d">Project banner: the title Fitness Tracker on a red running track with white lane lines.</desc>
+  <defs><clipPath id="c"><rect width="1280" height="360" rx="14"/></clipPath></defs>
+  <g clip-path="url(#c)">
+    <rect width="1280" height="360" fill="#A63D2B"/>
+    <g fill="none">
+      <circle cx="1290" cy="410" r="485" stroke="#B84A35" stroke-width="62"/>
+      <circle cx="1290" cy="410" r="361" stroke="#B84A35" stroke-width="62"/>
+      <circle cx="1290" cy="410" r="237" stroke="#B84A35" stroke-width="62"/>
+      <g stroke="#FBF3E7" stroke-width="4">
+        <circle cx="1290" cy="410" r="516"/><circle cx="1290" cy="410" r="454"/>
+        <circle cx="1290" cy="410" r="392"/><circle cx="1290" cy="410" r="330"/>
+        <circle cx="1290" cy="410" r="268"/><circle cx="1290" cy="410" r="206"/>
+      </g>
+    </g>
+    <circle cx="1290" cy="410" r="204" fill="#3F6B4A"/>
+    <g font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" fill="#FBF3E7">
+      <text x="72" y="172" font-size="92" font-weight="800" letter-spacing="-2">Fitness Tracker</text>
+      <text x="76" y="226" font-size="28">Log workouts and set goals from the terminal.</text>
+      <text x="76" y="290" font-size="21" font-family="Consolas,Menlo,monospace">C++11, standard library only</text>
+    </g>
+  </g>
+</svg>
